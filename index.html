@@ -935,7 +935,12 @@
               (music.currentTime - startAudioAt) / remainingTrackTime,
             ),
           );
-          const easedProgress = 1 - Math.pow(1 - progress, 2.2);
+          const easedProgress =
+            progress < 0.9
+              ? progress * (0.91 / 0.9)
+              : 0.91 +
+                0.103 * ((progress - 0.9) / 0.1) -
+                0.013 * Math.pow((progress - 0.9) / 0.1, 2);
           window.scrollTo(0, startY + (targetY - startY) * easedProgress);
           if (progress < 1) autoScrollFrame = requestAnimationFrame(step);
           else {
